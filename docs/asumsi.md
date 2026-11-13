@@ -20,10 +20,10 @@ Salin setiap pertanyaan ambigu (nomor 1 sampai 7) ke sini dan jawab. Contoh:
 
 ## A-01: batas waktu bentrok
 - Pertanyaan: 09:00-11:00 dan 11:00-13:00 pada aset yang sama bentrok atau tidak?
-- Keputusan: (isi)
-- Alasan: (isi)
-- Dampak ke kode: (isi)
-- Tes yang membuktikan: (isi)
+- Keputusan: Tidak bentrok (diizinkan).
+- Alasan: Menggunakan konvensi interval waktu setengah terbuka [mulai, selesai), di mana waktu selesai menandakan akhir sesi sekaligus momen serah terima atau perpindahan penggunaan. Dengan pendekatan ini, aset dapat langsung dimanfaatkan oleh peminjam berikutnya tanpa jeda kosong yang mengurangi utilitas aset kampus.
+- Dampak ke kode: `id.ac.upb.asetpinjam.jadwal.JadwalPeminjaman.bentrok(Peminjaman)`. Formula tumpang tindih waktu: `baru.getMulai().isBefore(lama.getSelesai()) && lama.getMulai().isBefore(baru.getSelesai())`.
+- Tes yang membuktikan: `id.ac.upb.asetpinjam.mahasiswa.BatasBentrokTest.selesaiSamaDenganMulai`.
 
 ## Asumsi lain
 
