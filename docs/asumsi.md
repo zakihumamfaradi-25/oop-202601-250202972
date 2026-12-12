@@ -25,6 +25,13 @@ Salin setiap pertanyaan ambigu (nomor 1 sampai 7) ke sini dan jawab. Contoh:
 - Dampak ke kode: `id.ac.upb.asetpinjam.jadwal.JadwalPeminjaman.bentrok(Peminjaman)`. Formula tumpang tindih waktu: `baru.getMulai().isBefore(lama.getSelesai()) && lama.getMulai().isBefore(baru.getSelesai())`.
 - Tes yang membuktikan: `id.ac.upb.asetpinjam.mahasiswa.BatasBentrokTest.selesaiSamaDenganMulai`.
 
+## A-07: status DIAJUKAN dalam kuota dan DITOLAK/DIBATALKAN pada jadwal
+- Pertanyaan: Apakah peminjaman berstatus DITOLAK atau DIBATALKAN masih menempati jadwal? Apakah DIAJUKAN dihitung dalam kuota?
+- Keputusan: Peminjaman berstatus `DITOLAK` atau `DIBATALKAN` tidak lagi menempati jadwal (tidak menyebabkan bentrok), sedangkan status `DIAJUKAN` tidak dihitung dalam kuota laptop.
+- Alasan: Peminjaman yang sudah ditolak atau dibatalkan berarti aset tidak jadi dipakai pada jam tersebut sehingga slot waktunya harus terbuka kembali bagi peminjam lain. Sementara itu, kuota laptop hanya menghitung peminjaman yang sudah aktif disetujui atau sedang dipinjam (`DISETUJUI` atau `DIPINJAM`) sesuai aturan bisnis agar pengajuan yang masih menunggu tidak langsung memblokir kuota sebelum disetujui petugas.
+- Dampak ke kode: `id.ac.upb.asetpinjam.jadwal.JadwalPeminjaman.bentrok(Peminjaman)` dan `id.ac.upb.asetpinjam.jadwal.JadwalPeminjaman.ajukan(Peminjaman)`.
+- Tes yang membuktikan: `id.ac.upb.asetpinjam.mahasiswa.KeputusanMinggu09Test`.
+
 ## Asumsi lain
 
 Tambahkan di sini keputusan lain yang Anda ambil: rumus denda progresif, perubahan skema database, format error API, dan seterusnya.
