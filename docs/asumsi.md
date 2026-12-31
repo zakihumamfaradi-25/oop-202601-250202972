@@ -42,3 +42,10 @@ Tambahkan di sini keputusan lain yang Anda ambil: rumus denda progresif, perubah
 - Alasan: Memastikan bahwa pada hari ke-0 denda bernilai 0, hari ke-1 identik dengan denda flat, hari-hari berikutnya tidak pernah lebih murah dari denda flat dan selalu monotonik naik (tidak pernah turun), serta pada hari ke-30 beban denda terbukti lebih berat dibanding denda flat secara proporsional terhadap tarif jenis aset.
 - Dampak ke kode: `id.ac.upb.asetpinjam.denda.DendaProgresif.hitung(Aset, int)`.
 - Tes yang membuktikan: `id.ac.upb.asetpinjam.Minggu05AbstraksiTest.dendaProgresifMemenuhiSyaratMinimal`.
+
+## A-09: Pemetaan `AsetRequest` ke `AsetFactory` (Minggu 12)
+- Pertanyaan: Bagaimana cara memetakan field opsional pada `AsetRequest` ke parameter varargs `AsetFactory.buat(...)` termasuk saat bernilai `null`?
+- Keputusan: `AsetService.atributDari` memeriksa `jenis` terlebih dahulu; untuk `RUANG`, jika `kapasitas == null` langsung melempar `IllegalArgumentException`, sedangkan untuk `LAPTOP` dan `ALAT_LAB` field diteruskan ke `AsetFactory` untuk divalidasi oleh konstruktor masing-masing atau `TingkatRisiko.valueOf`.
+- Alasan: Mencegah konversi `"null"` dari `String.valueOf(null)` pada `Integer kapasitas` sehingga pesan error tetap jelas dan konsisten.
+- Dampak ke kode: `id.ac.upb.asetpinjam.api.aset.AsetService.buat(AsetRequest)`.
+- Tes yang membuktikan: `id.ac.upb.asetpinjam.api.Minggu12AsetApiTest`.
